@@ -1,0 +1,50 @@
+:root {
+  --bg: #fff; --fg: #101828; --muted: #667085; --line: #e4e7ec; --soft: #f9fafb;
+  --brand: #1d4ed8; --ok: #0a7d3b; --warn: #b54708; --bad: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111418; --fg: #e6e8eb; --muted: #98a2b3; --line: #2a2f36; --soft: #181c21; --brand: #6b9bff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
+h1 { font-size: 15px; margin: 0; }
+h2 { font-size: 13px; margin: 14px 0 6px; }
+a { color: var(--brand); }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+header.bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+nav.tabs { display: flex; border-bottom: 1px solid var(--line); }
+nav.tabs button { flex: 1; padding: 8px 4px; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; border-bottom: 2px solid transparent; }
+nav.tabs button.on { color: var(--fg); border-bottom-color: var(--brand); font-weight: 600; }
+section.pane { display: none; padding: 12px; }
+section.pane.on { display: block; }
+button.btn { padding: 7px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); font: inherit; cursor: pointer; }
+button.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+button.btn:disabled { opacity: .55; cursor: default; }
+button.link { border: 0; background: none; color: var(--brand); cursor: pointer; padding: 0; font: inherit; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+input[type=text], input[type=email], input[type=tel], input[type=url], input[type=number], input[type=password], select, textarea {
+  width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit;
+}
+textarea { min-height: 80px; resize: vertical; }
+label.field { display: block; margin: 8px 0; }
+label.field > span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.chip { display: inline-block; padding: 2px 8px; margin: 2px 3px 2px 0; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); cursor: pointer; font-size: 12px; }
+.badge { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 11px; font-weight: 600; color: #fff; line-height: 18px; }
+.b-outside { background: var(--ok); } .b-inside { background: var(--bad); } .b-unclear { background: var(--warn); } .b-unknown { background: #667085; }
+.score { font-weight: 700; font-size: 15px; min-width: 42px; text-align: right; }
+.s-hi { color: var(--ok); } .s-mid { color: var(--warn); } .s-lo { color: var(--muted); }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; margin: 8px 0; background: var(--bg); }
+.card .top { display: flex; gap: 8px; justify-content: space-between; align-items: flex-start; }
+.card .title { font-weight: 600; }
+.status { padding: 8px 10px; border-radius: 7px; background: var(--soft); border: 1px solid var(--line); margin: 8px 0; white-space: pre-wrap; }
+.status.err { border-color: var(--bad); color: var(--bad); }
+.status.ok { border-color: var(--ok); }
+ul.tight { margin: 4px 0; padding-left: 18px; }
+.met-yes { color: var(--ok); } .met-partly { color: var(--warn); } .met-no { color: var(--bad); }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #98a2b3; margin-right: 5px; }
+.dot.on { background: #12b76a; } .dot.off { background: #f04438; }

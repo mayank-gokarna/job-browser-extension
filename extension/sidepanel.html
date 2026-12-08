@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Job Hunter</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Job Hunter</h1>
+    <div class="small">
+      <span id="bridgeState" title="Claude bridge"><span class="dot"></span>checking…</span>
+      · <button class="link" id="openSettings">Settings</button>
+    </div>
+  </header>
+  <nav class="tabs">
+    <button data-tab="find" class="on">Find</button>
+    <button data-tab="job">This job</button>
+    <button data-tab="apply">Apply</button>
+    <button data-tab="tracker">Tracker</button>
+  </nav>
+
+  <!-- FIND -->
+  <section class="pane on" id="tab-find">
+    <div id="noCv" class="status" hidden>Add your CV(s) in <button class="link" data-open-settings>Settings</button> first.</div>
+    <label class="field"><span>Search keywords</span>
+      <input type="text" id="keywords" placeholder="e.g. Senior Java Developer">
+    </label>
+    <div id="kwChips" class="small"></div>
+    <div class="row">
+      <select id="ir35Filter" style="width:auto">
+        <option value="outside_only">Outside IR35 only</option>
+        <option value="outside_or_unknown">Outside + not stated</option>
+        <option value="any">Any IR35 status</option>
+      </select>
+      <button class="btn" id="openSearches">Open searches</button>
+    </div>
+    <div id="searchNote" class="small muted"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+    <div class="row">
+      <button class="btn primary" id="scanPage">Scan &amp; rank this page</button>
+      <button class="btn" id="openTop" disabled>Open top 5</button>
+    </div>
+    <div class="small muted">Open a search results page on any job site, then scan it. Matches are ranked against your CVs.</div>
+    <div id="scanStatus"></div>
+    <div id="scanResults"></div>
+  </section>
+
+  <!-- THIS JOB -->
+  <section class="pane" id="tab-job">
+    <div class="row">
+      <button class="btn primary" id="analyse">Analyse this job</button>
+      <button class="btn" id="coverBtn" disabled>Write cover note</button>
+    </div>
+    <div class="small muted">Open a single job advert (or select one in the list) first.</div>
+    <div id="jobStatus"></div>
+    <div id="jobResult"></div>
+    <div id="coverBox" hidden>
+      <h2>Cover note</h2>
+      <textarea id="coverText" style="min-height:200px"></textarea>
+      <div class="row"><button class="btn" id="copyCover">Copy</button></div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section class="pane" id="tab-apply">
+    <div class="status small" id="applyingFor">No job selected. Analyse a job first so answers can be tailored to it (optional).</div>
+    <label class="field"><span>CV to use</span><select id="cvSelect"></select></label>
+    <label class="row small"><input type="checkbox" id="overwrite"> Overwrite fields that already have a value</label>
+    <div class="row">
+      <button class="btn primary" id="fillForm">Fill form on this page</button>
+      <button class="btn" id="markApplied">Mark as applied</button>
+    </div>
+    <div class="small muted">Fills the visible step of the form. For multi-step forms (e.g. LinkedIn Easy Apply) press it again on each step. <b>It never presses Submit</b>: check every answer, then submit yourself.</div>
+    <div id="fillStatus"></div>
+    <div id="fillReport"></div>
+  </section>
+
+  <!-- TRACKER -->
+  <section class="pane" id="tab-tracker">
+    <div class="row">
+      <select id="trackFilter" style="width:auto">
+        <option value="">All</option>
+        <option value="analysed">Analysed</option>
+        <option value="applied">Applied</option>
+        <option value="interview">Interview</option>
+        <option value="offer">Offer</option>
+        <option value="rejected">Rejected</option>
+        <option value="skipped">Skipped</option>
+      </select>
+      <button class="btn" id="exportCsv">Export CSV</button>
+    </div>
+    <div id="trackerList"></div>
+  </section>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "name": "claude-job-bridge",
+  "displayName": "Claude Job Bridge",
+  "description": "Local bridge that lets the Contract Job Hunter Chrome extension use your Claude Code subscription (no API key).",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0",
+    "node": ">=18"
+  },
+  "categories": ["Other"],
+  "main": "./src/vscode-extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "bin": {
+    "claude-job-bridge": "./src/standalone.js"
+  },
+  "scripts": {
+    "start": "node src/standalone.js",
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository --skip-license"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "jobBridge.start", "title": "Job Bridge: Start" },
+      { "command": "jobBridge.stop", "title": "Job Bridge: Stop" },
+      { "command": "jobBridge.copyToken", "title": "Job Bridge: Copy connection token" },
+      { "command": "jobBridge.regenerateToken", "title": "Job Bridge: Regenerate connection token" },
+      { "command": "jobBridge.showLog", "title": "Job Bridge: Show log" }
+    ],
+    "configuration": {
+      "title": "Claude Job Bridge",
+      "properties": {
+        "jobBridge.autoStart": { "type": "boolean", "default": true, "description": "Start the bridge when VS Code starts." },
+        "jobBridge.port": { "type": "number", "default": 8765, "description": "Local port (bound to 127.0.0.1 only)." },
+        "jobBridge.claudePath": { "type": "string", "default": "", "description": "Path to the Claude Code CLI. Leave empty to auto-detect (PATH, ~/.local/bin, or the Claude Code VS Code extension's bundled binary)." },
+        "jobBridge.model": { "type": "string", "default": "", "description": "Optional model alias for Claude Code, e.g. 'sonnet' or 'haiku' to save subscription usage. Empty = your Claude Code default." },
+        "jobBridge.maxConcurrent": { "type": "number", "default": 2, "description": "How many Claude requests may run at once." },
+        "jobBridge.allowApiKey": { "type": "boolean", "default": false, "description": "If false (default), ANTHROPIC_API_KEY is removed from the environment so Claude Code uses your subscription login instead of paid API billing." }
+      }
+    }
+  },
+  "dependencies": {
+    "mammoth": "^1.8.0",
+    "pdf-parse": "1.1.1"
+  }
+}

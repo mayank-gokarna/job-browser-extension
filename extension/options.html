@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Job Hunter – Settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { max-width: 820px; margin: 0 auto; padding: 16px 20px 60px; }
+    section { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+    section > h2 { margin-top: 0; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .grid .wide { grid-column: 1 / -1; }
+    code { background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1 style="font-size:20px">Contract Job Hunter – Settings</h1>
+  <p class="muted">Everything is stored only in this browser. Job text and your CV are sent only to your own Claude bridge (if running).</p>
+
+  <section>
+    <h2>1. Claude bridge (optional but recommended)</h2>
+    <p class="small muted">The bridge runs Claude Code with your existing Claude subscription, so no API key is needed. Without it, the extension uses keyword matching and fills only basic fields.<br>
+      VS Code: install the <b>Claude Job Bridge</b> extension, then run <code>Job Bridge: Copy connection token</code>.<br>
+      Chromebook or terminal: in the <code>bridge</code> folder run <code>npm start -- --chromebook</code> (Chromebook) or <code>npm start</code>; it prints the URL and token.</p>
+    <div class="grid">
+      <label class="field"><span>Bridge URL</span><input type="url" id="bridgeUrl" placeholder="http://127.0.0.1:8765"></label>
+      <label class="field"><span>Connection token</span><input type="password" id="token" placeholder="paste token"></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="saveBridge">Save &amp; test</button>
+      <button class="btn" id="useChromebook">Use Chromebook URL</button>
+      <span id="bridgeMsg" class="small"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Your CVs</h2>
+    <p class="small muted">Upload PDF, DOCX or TXT. With the bridge running, Claude reads each CV and extracts your skills and search keywords. Without it, paste the CV text and list your key skills yourself.</p>
+    <div class="row">
+      <input type="file" id="cvFile" accept=".pdf,.docx,.txt,.md" multiple>
+      <span id="cvMsg" class="small"></span>
+    </div>
+    <div id="cvList"></div>
+  </section>
+
+  <section>
+    <h2>3. Your profile (used to fill application forms)</h2>
+    <form id="profileForm" class="grid">
+      <label class="field"><span>First name</span><input type="text" name="firstName"></label>
+      <label class="field"><span>Last name</span><input type="text" name="lastName"></label>
+      <label class="field"><span>Email</span><input type="email" name="email"></label>
+      <label class="field"><span>Phone</span><input type="tel" name="phone"></label>
+      <label class="field"><span>Location (town/city)</span><input type="text" name="location"></label>
+      <label class="field"><span>Postcode</span><input type="text" name="postcode"></label>
+      <label class="field"><span>LinkedIn URL</span><input type="url" name="linkedin"></label>
+      <label class="field"><span>Website / GitHub</span><input type="url" name="website"></label>
+      <label class="field"><span>Day rate you ask for (£)</span><input type="text" name="dayRate" placeholder="e.g. 600"></label>
+      <label class="field"><span>Minimum day rate (£)</span><input type="text" name="minDayRate" placeholder="e.g. 500"></label>
+      <label class="field"><span>Availability</span><input type="text" name="availability" placeholder="e.g. Immediately / from 1 Feb"></label>
+      <label class="field"><span>Notice period</span><input type="text" name="noticePeriod" placeholder="e.g. 1 week"></label>
+      <label class="field"><span>Right to work in the UK</span><input type="text" name="rightToWork" placeholder="e.g. British citizen, no sponsorship needed"></label>
+      <label class="field"><span>Security clearance</span><input type="text" name="securityClearance" placeholder="e.g. Active SC / None"></label>
+      <label class="field"><span>Operate via own Ltd company?</span><input type="text" name="ltdCompany" placeholder="Yes / No"></label>
+      <label class="field"><span>Ltd company name</span><input type="text" name="ltdCompanyName"></label>
+      <label class="field"><span>Willing to travel / on-site days</span><input type="text" name="willingToTravel" placeholder="e.g. 1-2 days a week in London"></label>
+      <label class="field"><span>Driving licence</span><input type="text" name="drivingLicence" placeholder="e.g. Full UK"></label>
+      <label class="field"><span>Answer for diversity questions</span><input type="text" name="eqDefault"></label>
+      <label class="field wide"><span>Other facts Claude may use in answers (one per line)</span><textarea name="extraNotes" placeholder="e.g. Not willing to relocate&#10;Happy to do a technical test"></textarea></label>
+    </form>
+    <div class="row"><button class="btn primary" id="saveProfile">Save profile</button><span id="profileMsg" class="small"></span></div>
+  </section>
+
+  <section>
+    <h2>4. Search preferences</h2>
+    <div class="grid">
+      <label class="field"><span>IR35</span>
+        <select id="ir35Filter">
+          <option value="outside_only">Outside IR35 only</option>
+          <option value="outside_or_unknown">Outside + not stated (hide inside)</option>
+          <option value="any">Any</option>
+        </select></label>
+      <label class="field"><span>Working pattern</span>
+        <select id="workingPattern">
+          <option value="any">Any</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="onsite">On site</option>
+        </select></label>
+      <label class="field"><span>Location for searches</span><input type="text" id="prefLocation"></label>
+      <label class="field"><span>Minimum day rate (£)</span><input type="text" id="prefMinRate"></label>
+      <div class="field wide"><span class="small muted">Job sites to open when searching</span>
+        <div class="row" id="siteBoxes"></div></div>
+    </div>
+    <div class="row"><button class="btn primary" id="savePrefs">Save preferences</button><span id="prefsMsg" class="small"></span></div>
+  </section>
+
+  <section>
+    <h2>Data</h2>
+    <div class="row">
+      <button class="btn" id="clearJobs">Clear tracker</button>
+      <span class="small muted">CVs and profile are kept.</span>
+    </div>
+  </section>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
