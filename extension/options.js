@@ -12,13 +12,43 @@ async function loadBridge() {
   $('#token').value = s.token;
 }
 $('#useChromebook').onclick = () => { $('#bridgeUrl').value = 'http://penguin.linux.test:8765'; };
+// Addresses where the bridge may be reachable (Chromebook Linux, port forwarding, desktop).
+const CANDIDATE_URLS = ['http://penguin.linux.test:8765', 'http://localhost:8765', 'http://127.0.0.1:8765'];
+
+async function probe(url) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 4000);
+  try {
+    const r = await fetch(url.replace(/\/$/, '') + '/health', { signal: ctrl.signal });
+    return { reachable: true, status: r.status };
+  } catch (e) {
+    return { reachable: false, error: e.name === 'AbortError' ? 'timed out' : e.message };
+  } finally { clearTimeout(t); }
+}
+
 $('#saveBridge').onclick = async () => {
-  await set('settings', { bridgeUrl: $('#bridgeUrl').value.trim() || 'http://127.0.0.1:8765', token: $('#token').value.trim() });
-  msg($('#bridgeMsg'), 'Testing…');
+  const token = $('#token').value.trim();
+  const typed = $('#bridgeUrl').value.trim().replace(/\/$/, '') || 'http://127.0.0.1:8765';
+  const urls = [typed, ...CANDIDATE_URLS.filter(u => u !== typed)];
+  msg($('#bridgeMsg'), 'Looking for the bridge…');
+  const tried = [];
+  let found = null;
+  for (const u of urls) {
+    const r = await probe(u);
+    tried.push(`${u}: ${r.reachable ? 'reachable' : r.error}`);
+    if (r.reachable) { found = u; break; }
+  }
+  if (!found) {
+    await set('settings', { bridgeUrl: typed, token });
+    msg($('#bridgeMsg'), 'Bridge not found. Check that the bridge terminal is still running. On a Chromebook, also add port 8765 under Settings > Developers > Linux > Port forwarding.\nTried:\n' + tried.join('\n'), false);
+    return;
+  }
+  $('#bridgeUrl').value = found;
+  await set('settings', { bridgeUrl: found, token });
   try {
     const h = await bridge('/health');
-    msg($('#bridgeMsg'), h.claude ? `Connected. ${h.claude}` : 'Bridge connected, but it cannot run Claude Code. Install it and run `claude` once to log in.', !!h.claude);
-  } catch (e) { msg($('#bridgeMsg'), e.message, false); }
+    msg($('#bridgeMsg'), (h.claude ? `Connected at ${found}. ${h.claude}` : `Bridge found at ${found}, but it cannot run Claude Code. In the Linux terminal run \`claude\` once to log in, then restart the bridge.`), !!h.claude);
+  } catch (e) { msg($('#bridgeMsg'), `Found the bridge at ${found}, but: ${e.message}`, false); }
 };
 
 // ---------- CVs ----------

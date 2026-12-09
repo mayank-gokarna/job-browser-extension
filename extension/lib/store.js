@@ -54,7 +54,7 @@ export async function bridge(path, body) {
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new Error(`Can't reach the bridge at ${s.bridgeUrl}. Is VS Code open with "Claude Job Bridge" running?`);
+    throw new Error(`Can't reach the bridge at ${s.bridgeUrl}. Make sure the bridge is running (Chromebook: keep the Linux terminal with "npm start -- --chromebook" open), then click "Save & test" in Settings.`);
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `Bridge error ${res.status}`);
